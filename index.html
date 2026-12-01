@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReservaCECAR - Centro de Servicios Grupo05</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- Barra de navegación pública -->
+    <header class="public-navbar">
+        <a href="index.html" class="logo">
+            🏢 Reserva<span>CECAR</span>
+        </a>
+        <nav style="display: flex; align-items: center; gap: 20px;">
+            <a href="#servicios" style="text-decoration: none; color: #333; font-weight: 600;">Servicios</a>
+            <a href="#nosotros" style="text-decoration: none; color: #333; font-weight: 600;">Nosotros</a>
+            <a href="pages/login.html" class="btn btn-primario btn-sm">🔐 Acceso Gestor</a>
+        </nav>
+    </header>
+
+    <!-- Contenedor de alertas -->
+    <div id="contenedor-alertas"></div>
+
+    <!-- Spinner de carga -->
+    <div id="cargando">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Sección Hero -->
+    <section class="hero">
+        <h1>Centro de Servicios <span>Grupo05</span></h1>
+        <p>Plataforma institucional de ReservaCECAR para la gestión integral, consulta y administración de servicios especializados.</p>
+        <div class="hero-botones">
+            <a href="pages/login.html" class="btn btn-secundario">🔐 Iniciar Sesión como Gestor</a>
+            <a href="#servicios" class="btn btn-outline" style="border-color: #fff; color: #fff;">💼 Ver Servicios</a>
+        </div>
+    </section>
+
+    <!-- Sección Características / Nosotros -->
+    <section class="seccion-publica" id="nosotros">
+        <div class="seccion-titulo">
+            <h2>¿Por qué elegir nuestro Centro?</h2>
+            <p>Brindamos una experiencia de atención profesional con respaldo institucional CECAR.</p>
+        </div>
+        <div class="caracteristicas-grid">
+            <div class="caracteristica-item">
+                <div class="icono">📅</div>
+                <h4>Gestión Centralizada</h4>
+                <p>Planificación de turnos, jornadas laborales y control de indisponibilidades en tiempo real.</p>
+            </div>
+            <div class="caracteristica-item">
+                <div class="icono">👨‍⚕️</div>
+                <h4>Profesionales Certificados</h4>
+                <p>Especialistas calificados y categorizados por especialidad para la mejor calidad de atención.</p>
+            </div>
+            <div class="caracteristica-item">
+                <div class="icono">⚡</div>
+                <h4>Control de Reservas</h4>
+                <p>Consulta ágil de disponibilidad, agenda diaria y seguimiento detallado de clientes.</p>
+            </div>
+            <div class="caracteristica-item">
+                <div class="icono">🛡️</div>
+                <h4>Seguridad Institucional</h4>
+                <p>Respaldo tecnológico de CECAR garantizando integridad de datos y confidencialidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Catálogo de Servicios -->
+    <section class="seccion-publica" id="servicios">
+        <div class="seccion-titulo">
+            <h2>Nuestros Servicios</h2>
+            <p>Conoce los servicios especializados que ofrece el centro a nuestra comunidad.</p>
+        </div>
+        <div id="contenedor-servicios-publicos" class="servicios-grid">
+            <!-- Se carga dinámicamente desde la API -->
+        </div>
+    </section>
+
+    <!-- Footer institucional -->
+    <footer class="footer">
+        <p><strong>ReservaCECAR</strong> — Proyecto de Desarrollo Frontend Grupo05</p>
+        <p>Corporación Universitaria del Caribe · CECAR | Sincelejo, Colombia</p>
+        <p style="margin-top: 8px; font-size: 0.85rem; color: #a0aec0;">Empresa ID: 20 | Conexión Backend REST Oficial</p>
+    </footer>
+
+    <!-- Scripts de la API y lógica simple de la página principal -->
+    <script src="js/api/config.js"></script>
+    <script src="js/api/servicios.js"></script>
+    <script src="js/modulos/ui.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

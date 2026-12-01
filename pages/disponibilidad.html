@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Disponibilidad - ReservaCECAR</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="dashboard.html" class="logo">
+            🏢 Reserva<span>CECAR</span>
+        </a>
+        <div class="navbar-nav">
+            <div class="navbar-usuario">
+                <span>👤</span> <span id="nombre-usuario">Gestor Grupo05</span>
+            </div>
+            <button id="btn-cerrar-sesion" class="btn btn-peligro btn-sm">🚪 Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="dashboard.html" class="sidebar-link"><span class="icono">🏠</span><span class="texto">Dashboard</span></a></li>
+            <li class="sidebar-item"><a href="clientes.html" class="sidebar-link"><span class="icono">👥</span><span class="texto">Clientes</span></a></li>
+            <li class="sidebar-item"><a href="especialidades.html" class="sidebar-link"><span class="icono">🏷️</span><span class="texto">Especialidades</span></a></li>
+            <li class="sidebar-item"><a href="profesionales.html" class="sidebar-link"><span class="icono">👨‍⚕️</span><span class="texto">Profesionales</span></a></li>
+            <li class="sidebar-item"><a href="servicios.html" class="sidebar-link"><span class="icono">💼</span><span class="texto">Servicios</span></a></li>
+            <li class="sidebar-item"><a href="horarios.html" class="sidebar-link"><span class="icono">📅</span><span class="texto">Horarios</span></a></li>
+            <li class="sidebar-item"><a href="eventualidades.html" class="sidebar-link"><span class="icono">⚠️</span><span class="texto">Eventualidades</span></a></li>
+            <li class="sidebar-item"><a href="disponibilidad.html" class="sidebar-link activo"><span class="icono">🔍</span><span class="texto">Disponibilidad</span></a></li>
+            <li class="sidebar-item"><a href="reservas.html" class="sidebar-link"><span class="icono">📋</span><span class="texto">Reservas</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="contenido-principal">
+        <div id="contenedor-alertas"></div>
+        <div id="cargando"><div class="spinner"></div></div>
+
+        <div class="encabezado-seccion">
+            <div>
+                <h1>Consulta de Disponibilidad y Agenda (RF8)</h1>
+                <p>Verifica horarios libres antes de generar reservas y consulta la agenda diaria.</p>
+            </div>
+        </div>
+
+        <!-- Formulario de Consulta -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">🔍 Criterios de Disponibilidad</h3>
+            </div>
+            <form id="form-consulta-disponibilidad">
+                <div class="form-row">
+                    <div class="form-grupo">
+                        <label for="disp-fecha">Fecha: *</label>
+                        <input type="date" id="disp-fecha" class="form-control" required>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="disp-servicio">Servicio: *</label>
+                        <select id="disp-servicio" class="form-control" required>
+                            <option value="">-- Selecciona un servicio --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="disp-profesional">Profesional (Opcional):</label>
+                        <select id="disp-profesional" class="form-control">
+                            <option value="">-- Cualquiera disponible --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 15px;">
+                    <button type="submit" class="btn btn-primario">
+                        🔍 Consultar Disponibilidad
+                    </button>
+                    <button type="button" id="btn-ver-agenda-dia" class="btn btn-outline">
+                        📅 Ver Agenda Completa del Día
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Resultados de Disponibilidad -->
+        <div class="card" id="card-resultados-disp" style="display: none;">
+            <div class="card-header">
+                <h3 class="card-title" id="titulo-resultados">Horarios Disponibles</h3>
+                <span id="contador-slots" style="color: var(--color-texto-muted); font-size: 0.9rem;"></span>
+            </div>
+            <p id="subtitulo-resultados" style="color: var(--color-texto-muted); margin-bottom: 15px; font-size: 0.95rem;">
+                Haz clic en cualquier horario libre para iniciar la reserva inmediatamente.
+            </p>
+            <div id="contenedor-slots" class="slots-grid">
+                <!-- Se inyectan las tarjetas de horas -->
+            </div>
+        </div>
+
+        <!-- Vista de Agenda Diaria -->
+        <div class="card" id="card-agenda-dia" style="display: none;">
+            <div class="card-header">
+                <h3 class="card-title" id="titulo-agenda-dia">Agenda del Día</h3>
+            </div>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Hora</th>
+                            <th>Servicio</th>
+                            <th>Profesional</th>
+                            <th>Cliente</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-agenda-dia">
+                        <!-- Citas del día -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="../js/api/config.js"></script>
+    <script src="../js/api/sesion.js"></script>
+    <script src="../js/api/agenda.js"></script>
+    <script src="../js/api/servicios.js"></script>
+    <script src="../js/api/profesionales.js"></script>
+    <script src="../js/modulos/ui.js"></script>
+    <script src="../js/modulos/nav.js"></script>
+    <script src="../js/modulos/disponibilidad.js"></script>
+</body>
+</html>

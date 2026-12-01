@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Eventualidades - ReservaCECAR</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="dashboard.html" class="logo">
+            🏢 Reserva<span>CECAR</span>
+        </a>
+        <div class="navbar-nav">
+            <div class="navbar-usuario">
+                <span>👤</span> <span id="nombre-usuario">Gestor Grupo05</span>
+            </div>
+            <button id="btn-cerrar-sesion" class="btn btn-peligro btn-sm">🚪 Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="dashboard.html" class="sidebar-link"><span class="icono">🏠</span><span class="texto">Dashboard</span></a></li>
+            <li class="sidebar-item"><a href="clientes.html" class="sidebar-link"><span class="icono">👥</span><span class="texto">Clientes</span></a></li>
+            <li class="sidebar-item"><a href="especialidades.html" class="sidebar-link"><span class="icono">🏷️</span><span class="texto">Especialidades</span></a></li>
+            <li class="sidebar-item"><a href="profesionales.html" class="sidebar-link"><span class="icono">👨‍⚕️</span><span class="texto">Profesionales</span></a></li>
+            <li class="sidebar-item"><a href="servicios.html" class="sidebar-link"><span class="icono">💼</span><span class="texto">Servicios</span></a></li>
+            <li class="sidebar-item"><a href="horarios.html" class="sidebar-link"><span class="icono">📅</span><span class="texto">Horarios</span></a></li>
+            <li class="sidebar-item"><a href="eventualidades.html" class="sidebar-link activo"><span class="icono">⚠️</span><span class="texto">Eventualidades</span></a></li>
+            <li class="sidebar-item"><a href="disponibilidad.html" class="sidebar-link"><span class="icono">🔍</span><span class="texto">Disponibilidad</span></a></li>
+            <li class="sidebar-item"><a href="reservas.html" class="sidebar-link"><span class="icono">📋</span><span class="texto">Reservas</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="contenido-principal">
+        <div id="contenedor-alertas"></div>
+        <div id="cargando"><div class="spinner"></div></div>
+
+        <div class="encabezado-seccion">
+            <div>
+                <h1>Gestión de Eventualidades (RF7)</h1>
+                <p>Registra períodos de indisponibilidad (vacaciones, permisos, incapacidades) de los profesionales.</p>
+            </div>
+            <div>
+                <button type="button" id="btn-nueva-eventualidad" class="btn btn-secundario">
+                    ➕ Nueva Eventualidad
+                </button>
+            </div>
+        </div>
+
+        <!-- Filtro por Profesional -->
+        <div class="card">
+            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                <label for="filtro-profesional-event" style="font-weight: 600; font-size: 0.95rem;">Filtrar por Profesional:</label>
+                <select id="filtro-profesional-event" class="form-control" style="max-width: 350px;">
+                    <option value="">-- Todos los profesionales --</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tabla -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Listado de Eventualidades</h3>
+                <span id="contador-eventualidades" style="color: var(--color-texto-muted); font-size: 0.9rem;">0 eventualidades</span>
+            </div>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Profesional</th>
+                            <th>Motivo</th>
+                            <th>Período Inicio</th>
+                            <th>Período Fin</th>
+                            <th>Observación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-eventualidades">
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #888;">Cargando eventualidades...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Crear / Editar Eventualidad -->
+    <div id="modal-eventualidad" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Registrar Eventualidad</h3>
+                <button type="button" class="modal-close" id="btn-cerrar-modal">&times;</button>
+            </div>
+            <form id="form-eventualidad">
+                <input type="hidden" id="eventualidad-id">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-grupo">
+                            <label for="event-profesional">Profesional: *</label>
+                            <select id="event-profesional" class="form-control" required>
+                                <option value="">-- Selecciona un profesional --</option>
+                            </select>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="event-motivo">Motivo: *</label>
+                            <select id="event-motivo" class="form-control" required>
+                                <option value="1">Vacaciones</option>
+                                <option value="2">Incapacidad Médica</option>
+                                <option value="3">Permiso Personal</option>
+                                <option value="4">Calamidad Doméstica</option>
+                                <option value="5">Capacitación Institucional</option>
+                                <option value="6">Otro Motivo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="event-observacion">Observación / Justificación:</label>
+                        <textarea id="event-observacion" class="form-control" rows="2" placeholder="Detalle adicional..."></textarea>
+                    </div>
+
+                    <!-- Períodos -->
+                    <div style="border-top: 1px solid #dee2e6; padding-top: 15px; margin-top: 15px;">
+                        <h4 style="color: var(--color-primario); font-size: 1rem; margin-bottom: 12px;">Período de Indisponibilidad:</h4>
+                        
+                        <div class="form-row">
+                            <div class="form-grupo">
+                                <label for="event-fecha-inicio">Fecha y Hora Inicio: *</label>
+                                <input type="datetime-local" id="event-fecha-inicio" class="form-control" required>
+                            </div>
+                            <div class="form-grupo">
+                                <label for="event-fecha-fin">Fecha y Hora Fin: *</label>
+                                <input type="datetime-local" id="event-fecha-fin" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="btn-cancelar-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primario" id="btn-guardar-eventualidad">Guardar Eventualidad</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/api/config.js"></script>
+    <script src="../js/api/sesion.js"></script>
+    <script src="../js/api/eventualidades.js"></script>
+    <script src="../js/api/profesionales.js"></script>
+    <script src="../js/modulos/ui.js"></script>
+    <script src="../js/modulos/nav.js"></script>
+    <script src="../js/modulos/eventualidades.js"></script>
+</body>
+</html>

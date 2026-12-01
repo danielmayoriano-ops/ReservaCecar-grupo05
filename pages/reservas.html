@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Reservas - ReservaCECAR</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="dashboard.html" class="logo">
+            🏢 Reserva<span>CECAR</span>
+        </a>
+        <div class="navbar-nav">
+            <div class="navbar-usuario">
+                <span>👤</span> <span id="nombre-usuario">Gestor Grupo05</span>
+            </div>
+            <button id="btn-cerrar-sesion" class="btn btn-peligro btn-sm">🚪 Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="dashboard.html" class="sidebar-link"><span class="icono">🏠</span><span class="texto">Dashboard</span></a></li>
+            <li class="sidebar-item"><a href="clientes.html" class="sidebar-link"><span class="icono">👥</span><span class="texto">Clientes</span></a></li>
+            <li class="sidebar-item"><a href="especialidades.html" class="sidebar-link"><span class="icono">🏷️</span><span class="texto">Especialidades</span></a></li>
+            <li class="sidebar-item"><a href="profesionales.html" class="sidebar-link"><span class="icono">👨‍⚕️</span><span class="texto">Profesionales</span></a></li>
+            <li class="sidebar-item"><a href="servicios.html" class="sidebar-link"><span class="icono">💼</span><span class="texto">Servicios</span></a></li>
+            <li class="sidebar-item"><a href="horarios.html" class="sidebar-link"><span class="icono">📅</span><span class="texto">Horarios</span></a></li>
+            <li class="sidebar-item"><a href="eventualidades.html" class="sidebar-link"><span class="icono">⚠️</span><span class="texto">Eventualidades</span></a></li>
+            <li class="sidebar-item"><a href="disponibilidad.html" class="sidebar-link"><span class="icono">🔍</span><span class="texto">Disponibilidad</span></a></li>
+            <li class="sidebar-item"><a href="reservas.html" class="sidebar-link activo"><span class="icono">📋</span><span class="texto">Reservas</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="contenido-principal">
+        <div id="contenedor-alertas"></div>
+        <div id="cargando"><div class="spinner"></div></div>
+
+        <div class="encabezado-seccion">
+            <div>
+                <h1>Gestión de Reservas (RF9)</h1>
+                <p>Administra, filtra, registra y modifica las reservas de atención de clientes.</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" id="btn-nueva-reserva" class="btn btn-secundario">
+                    ➕ Nueva Reserva
+                </button>
+            </div>
+        </div>
+
+        <!-- Filtros por rango de fechas -->
+        <div class="card">
+            <div class="form-row" style="align-items: flex-end;">
+                <div class="form-grupo">
+                    <label for="filtro-fecha-inicio">Fecha Inicio:</label>
+                    <input type="date" id="filtro-fecha-inicio" class="form-control">
+                </div>
+                <div class="form-grupo">
+                    <label for="filtro-fecha-fin">Fecha Fin:</label>
+                    <input type="date" id="filtro-fecha-fin" class="form-control">
+                </div>
+                <div class="form-grupo" style="display: flex; gap: 10px; margin-bottom: 16px;">
+                    <button type="button" id="btn-filtrar-reservas" class="btn btn-primario">🔍 Filtrar</button>
+                    <button type="button" id="btn-todas-reservas" class="btn btn-outline">🔄 Ver Todas</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Reservas -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Listado de Reservas</h3>
+                <span id="contador-reservas" style="color: var(--color-texto-muted); font-size: 0.9rem;">0 reservas</span>
+            </div>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Fecha y Hora</th>
+                            <th>Servicio</th>
+                            <th>Cliente</th>
+                            <th>Profesional</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-reservas">
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: #888;">Cargando reservas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Nueva Reserva (Con Tabs: Cliente Registrado vs Cliente Nuevo) -->
+    <div id="modal-reserva" class="modal-overlay">
+        <div class="modal" style="max-width: 650px;">
+            <div class="modal-header">
+                <h3 id="modal-titulo-reserva">Registrar Nueva Reserva</h3>
+                <button type="button" class="modal-close" id="btn-cerrar-modal-reserva">&times;</button>
+            </div>
+
+            <!-- Selector de Tipo de Cliente -->
+            <div style="display: flex; border-bottom: 2px solid #dee2e6; background: #f8fafc; padding: 10px 20px 0;">
+                <button type="button" id="tab-registrado" class="btn" style="border-radius: 8px 8px 0 0; background: var(--color-primario); color: #fff; margin-right: 5px;">
+                    👤 Cliente Registrado
+                </button>
+                <button type="button" id="tab-nuevo" class="btn" style="border-radius: 8px 8px 0 0; background: #e9ecef; color: #333;">
+                    ✨ Cliente Nuevo
+                </button>
+            </div>
+
+            <form id="form-reserva">
+                <input type="hidden" id="tipo-cliente-reserva" value="registrado">
+                <input type="hidden" id="editar-reserva-id">
+
+                <div class="modal-body">
+                    <!-- Sección A: Cliente Registrado -->
+                    <div id="seccion-cliente-registrado">
+                        <div class="form-grupo">
+                            <label for="reserva-cliente-id">Seleccionar Cliente Registrado: *</label>
+                            <select id="reserva-cliente-id" class="form-control">
+                                <option value="">-- Selecciona un cliente registrado --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Sección B: Cliente Nuevo -->
+                    <div id="seccion-cliente-nuevo" style="display: none; background: #fdfdfd; padding: 12px; border: 1px dashed #cbd5e1; border-radius: 6px; margin-bottom: 15px;">
+                        <h4 style="color: var(--color-primario); font-size: 0.95rem; margin-bottom: 10px;">Datos del Cliente Nuevo:</h4>
+                        <div class="form-row">
+                            <div class="form-grupo">
+                                <label for="nuevo-documento">Documento: *</label>
+                                <input type="text" id="nuevo-documento" class="form-control" placeholder="Ej: 1102938475">
+                            </div>
+                            <div class="form-grupo">
+                                <label for="nuevo-celular">Celular: *</label>
+                                <input type="tel" id="nuevo-celular" class="form-control" placeholder="Ej: 3001234567">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-grupo">
+                                <label for="nuevo-nombres">Nombres: *</label>
+                                <input type="text" id="nuevo-nombres" class="form-control" placeholder="Ej: Diana">
+                            </div>
+                            <div class="form-grupo">
+                                <label for="nuevo-apellidos">Apellidos: *</label>
+                                <input type="text" id="nuevo-apellidos" class="form-control" placeholder="Ej: Gómez">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datos del Servicio y Fecha -->
+                    <div class="form-row">
+                        <div class="form-grupo">
+                            <label for="reserva-servicio-id">Servicio: *</label>
+                            <select id="reserva-servicio-id" class="form-control" required>
+                                <option value="">-- Selecciona el servicio --</option>
+                            </select>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="reserva-profesional-id">Profesional (Opcional):</label>
+                            <select id="reserva-profesional-id" class="form-control">
+                                <option value="">-- Asignación automática --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-grupo">
+                            <label for="reserva-fecha">Fecha y Hora de Atención: *</label>
+                            <input type="datetime-local" id="reserva-fecha" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="btn-cancelar-modal-reserva">Cancelar</button>
+                    <button type="submit" class="btn btn-primario" id="btn-guardar-reserva">Guardar Reserva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detalle de Reserva -->
+    <div id="modal-detalle-reserva" class="modal-overlay">
+        <div class="modal" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3>Detalle de la Reserva</h3>
+                <button type="button" class="modal-close" id="btn-cerrar-modal-detalle">&times;</button>
+            </div>
+            <div class="modal-body" id="contenido-detalle-reserva">
+                <!-- Información detallada -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primario" id="btn-cerrar-detalle-btn">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/api/config.js"></script>
+    <script src="../js/api/sesion.js"></script>
+    <script src="../js/api/reservas.js"></script>
+    <script src="../js/api/servicios.js"></script>
+    <script src="../js/api/clientes.js"></script>
+    <script src="../js/api/profesionales.js"></script>
+    <script src="../js/modulos/ui.js"></script>
+    <script src="../js/modulos/nav.js"></script>
+    <script src="../js/modulos/reservas.js"></script>
+</body>
+</html>

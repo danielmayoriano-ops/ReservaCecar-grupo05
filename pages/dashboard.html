@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - ReservaCECAR (Grupo05)</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <!-- Navbar Superior -->
+    <header class="navbar">
+        <a href="dashboard.html" class="logo">
+            🏢 Reserva<span>CECAR</span>
+        </a>
+        <div class="navbar-nav">
+            <div class="navbar-usuario">
+                <span>👤</span> <span id="nombre-usuario">Gestor Grupo05</span>
+            </div>
+            <button id="btn-cerrar-sesion" class="btn btn-peligro btn-sm">🚪 Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Sidebar de Navegación -->
+    <aside class="sidebar">
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="dashboard.html" class="sidebar-link activo"><span class="icono">🏠</span><span class="texto">Dashboard</span></a></li>
+            <li class="sidebar-item"><a href="clientes.html" class="sidebar-link"><span class="icono">👥</span><span class="texto">Clientes</span></a></li>
+            <li class="sidebar-item"><a href="especialidades.html" class="sidebar-link"><span class="icono">🏷️</span><span class="texto">Especialidades</span></a></li>
+            <li class="sidebar-item"><a href="profesionales.html" class="sidebar-link"><span class="icono">👨‍⚕️</span><span class="texto">Profesionales</span></a></li>
+            <li class="sidebar-item"><a href="servicios.html" class="sidebar-link"><span class="icono">💼</span><span class="texto">Servicios</span></a></li>
+            <li class="sidebar-item"><a href="horarios.html" class="sidebar-link"><span class="icono">📅</span><span class="texto">Horarios</span></a></li>
+            <li class="sidebar-item"><a href="eventualidades.html" class="sidebar-link"><span class="icono">⚠️</span><span class="texto">Eventualidades</span></a></li>
+            <li class="sidebar-item"><a href="disponibilidad.html" class="sidebar-link"><span class="icono">🔍</span><span class="texto">Disponibilidad</span></a></li>
+            <li class="sidebar-item"><a href="reservas.html" class="sidebar-link"><span class="icono">📋</span><span class="texto">Reservas</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Contenedor Principal -->
+    <main class="contenido-principal">
+        <div id="contenedor-alertas"></div>
+        <div id="cargando"><div class="spinner"></div></div>
+
+        <!-- Encabezado de la página -->
+        <div class="encabezado-seccion">
+            <div>
+                <h1>Panel de Control</h1>
+                <p>Resumen general de las operaciones del Centro de Servicios (Empresa ID: 20)</p>
+            </div>
+            <div>
+                <a href="reservas.html" class="btn btn-secundario">➕ Nueva Reserva</a>
+            </div>
+        </div>
+
+        <!-- Tarjetas de Métricas Estadísticas -->
+        <div class="grid-stats">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Total Clientes</h3>
+                    <div class="stat-valor" id="stat-clientes">0</div>
+                </div>
+                <div class="stat-icono">👥</div>
+            </div>
+
+            <div class="stat-card naranja">
+                <div class="stat-info">
+                    <h3>Profesionales</h3>
+                    <div class="stat-valor" id="stat-profesionales">0</div>
+                </div>
+                <div class="stat-icono">👨‍⚕️</div>
+            </div>
+
+            <div class="stat-card verde">
+                <div class="stat-info">
+                    <h3>Servicios Activos</h3>
+                    <div class="stat-valor" id="stat-servicios">0</div>
+                </div>
+                <div class="stat-icono">💼</div>
+            </div>
+
+            <div class="stat-card azul-claro">
+                <div class="stat-info">
+                    <h3>Reservas Registradas</h3>
+                    <div class="stat-valor" id="stat-reservas">0</div>
+                </div>
+                <div class="stat-icono">📋</div>
+            </div>
+        </div>
+
+        <!-- Accesos Rápidos y Operaciones -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">⚡ Módulos de Gestión Rápida</h3>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <a href="clientes.html" class="btn btn-outline" style="padding: 16px;">👥 Gestionar Clientes</a>
+                <a href="profesionales.html" class="btn btn-outline" style="padding: 16px;">👨‍⚕️ Profesionales & Jornadas</a>
+                <a href="servicios.html" class="btn btn-outline" style="padding: 16px;">💼 Catálogo de Servicios</a>
+                <a href="disponibilidad.html" class="btn btn-outline" style="padding: 16px;">🔍 Consultar Agenda</a>
+            </div>
+        </div>
+
+        <!-- Tabla de Reservas Recientes -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">📅 Próximas Reservas</h3>
+                <a href="reservas.html" class="btn btn-primario btn-sm">Ver Todas</a>
+            </div>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Fecha y Hora</th>
+                            <th>Servicio</th>
+                            <th>Cliente</th>
+                            <th>Profesional</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-reservas-recientes">
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #888;">Cargando reservas recientes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts de la API y de Control -->
+    <script src="../js/api/config.js"></script>
+    <script src="../js/api/sesion.js"></script>
+    <script src="../js/api/clientes.js"></script>
+    <script src="../js/api/profesionales.js"></script>
+    <script src="../js/api/servicios.js"></script>
+    <script src="../js/api/reservas.js"></script>
+    <script src="../js/modulos/ui.js"></script>
+    <script src="../js/modulos/nav.js"></script>
+    <script src="../js/modulos/dashboard.js"></script>
+</body>
+</html>

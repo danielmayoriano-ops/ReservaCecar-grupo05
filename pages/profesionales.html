@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Profesionales - ReservaCECAR</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="dashboard.html" class="logo">
+            🏢 Reserva<span>CECAR</span>
+        </a>
+        <div class="navbar-nav">
+            <div class="navbar-usuario">
+                <span>👤</span> <span id="nombre-usuario">Gestor Grupo05</span>
+            </div>
+            <button id="btn-cerrar-sesion" class="btn btn-peligro btn-sm">🚪 Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="dashboard.html" class="sidebar-link"><span class="icono">🏠</span><span class="texto">Dashboard</span></a></li>
+            <li class="sidebar-item"><a href="clientes.html" class="sidebar-link"><span class="icono">👥</span><span class="texto">Clientes</span></a></li>
+            <li class="sidebar-item"><a href="especialidades.html" class="sidebar-link"><span class="icono">🏷️</span><span class="texto">Especialidades</span></a></li>
+            <li class="sidebar-item"><a href="profesionales.html" class="sidebar-link activo"><span class="icono">👨‍⚕️</span><span class="texto">Profesionales</span></a></li>
+            <li class="sidebar-item"><a href="servicios.html" class="sidebar-link"><span class="icono">💼</span><span class="texto">Servicios</span></a></li>
+            <li class="sidebar-item"><a href="horarios.html" class="sidebar-link"><span class="icono">📅</span><span class="texto">Horarios</span></a></li>
+            <li class="sidebar-item"><a href="eventualidades.html" class="sidebar-link"><span class="icono">⚠️</span><span class="texto">Eventualidades</span></a></li>
+            <li class="sidebar-item"><a href="disponibilidad.html" class="sidebar-link"><span class="icono">🔍</span><span class="texto">Disponibilidad</span></a></li>
+            <li class="sidebar-item"><a href="reservas.html" class="sidebar-link"><span class="icono">📋</span><span class="texto">Reservas</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="contenido-principal">
+        <div id="contenedor-alertas"></div>
+        <div id="cargando"><div class="spinner"></div></div>
+
+        <div class="encabezado-seccion">
+            <div>
+                <h1>Gestión de Profesionales (RF4)</h1>
+                <p>Administra la información, especialidad y estado de los profesionales del centro.</p>
+            </div>
+            <div>
+                <button type="button" id="btn-nuevo-profesional" class="btn btn-secundario">
+                    ➕ Nuevo Profesional
+                </button>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="card">
+            <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                <div>
+                    <label for="filtro-estado" style="font-weight: 600; font-size: 0.9rem; margin-right: 8px;">Filtrar por Estado:</label>
+                    <select id="filtro-estado" class="form-control" style="width: 200px; display: inline-block;">
+                        <option value="todos">Todos los profesionales</option>
+                        <option value="activos">Solo Activos</option>
+                        <option value="inactivos">Solo Inactivos</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Listado de Profesionales</h3>
+                <span id="contador-profesionales" style="color: var(--color-texto-muted); font-size: 0.9rem;">0 profesionales</span>
+            </div>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Documento</th>
+                            <th>Nombres y Apellidos</th>
+                            <th>Especialidad</th>
+                            <th>Porcentaje</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-profesionales">
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #888;">Cargando profesionales...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Crear / Editar Profesional -->
+    <div id="modal-profesional" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Nuevo Profesional</h3>
+                <button type="button" class="modal-close" id="btn-cerrar-modal">&times;</button>
+            </div>
+            <form id="form-profesional">
+                <input type="hidden" id="profesional-id">
+                <div class="modal-body">
+                    <div class="form-grupo">
+                        <label for="prof-documento">Número de Documento: *</label>
+                        <input type="text" id="prof-documento" class="form-control" required placeholder="Ej: 9876543210">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-grupo">
+                            <label for="prof-nombres">Nombres: *</label>
+                            <input type="text" id="prof-nombres" class="form-control" required placeholder="Ej: Ana María">
+                        </div>
+                        <div class="form-grupo">
+                            <label for="prof-apellidos">Apellidos: *</label>
+                            <input type="text" id="prof-apellidos" class="form-control" required placeholder="Ej: López Gómez">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-grupo">
+                            <label for="prof-especialidad">Especialidad: *</label>
+                            <select id="prof-especialidad" class="form-control" required>
+                                <option value="">-- Selecciona una especialidad --</option>
+                            </select>
+                            <small id="nota-prof-especialidad" style="display:none;color:#6c757d;font-size:12px;margin-top:4px;">La especialidad no se puede cambiar después de crear.</small>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="prof-porcentaje">Porcentaje (%): *</label>
+                            <input type="number" id="prof-porcentaje" class="form-control" min="0" max="100" required placeholder="Ej: 40">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-grupo">
+                            <label for="prof-fecha-nac">Fecha de Nacimiento:</label>
+                            <input type="date" id="prof-fecha-nac" class="form-control">
+                        </div>
+                        <div class="form-grupo" style="display: flex; align-items: center; margin-top: 25px;">
+                            <label class="form-check">
+                                <input type="checkbox" id="prof-estado" checked>
+                                <span>Profesional Activo</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="btn-cancelar-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primario" id="btn-guardar-profesional">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/api/config.js"></script>
+    <script src="../js/api/sesion.js"></script>
+    <script src="../js/api/profesionales.js"></script>
+    <script src="../js/api/especialidades.js"></script>
+    <script src="../js/modulos/ui.js"></script>
+    <script src="../js/modulos/nav.js"></script>
+    <script src="../js/modulos/profesionales.js"></script>
+</body>
+</html>

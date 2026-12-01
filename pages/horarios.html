@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Horarios Laborales - ReservaCECAR</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="dashboard.html" class="logo">
+            🏢 Reserva<span>CECAR</span>
+        </a>
+        <div class="navbar-nav">
+            <div class="navbar-usuario">
+                <span>👤</span> <span id="nombre-usuario">Gestor Grupo05</span>
+            </div>
+            <button id="btn-cerrar-sesion" class="btn btn-peligro btn-sm">🚪 Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><a href="dashboard.html" class="sidebar-link"><span class="icono">🏠</span><span class="texto">Dashboard</span></a></li>
+            <li class="sidebar-item"><a href="clientes.html" class="sidebar-link"><span class="icono">👥</span><span class="texto">Clientes</span></a></li>
+            <li class="sidebar-item"><a href="especialidades.html" class="sidebar-link"><span class="icono">🏷️</span><span class="texto">Especialidades</span></a></li>
+            <li class="sidebar-item"><a href="profesionales.html" class="sidebar-link"><span class="icono">👨‍⚕️</span><span class="texto">Profesionales</span></a></li>
+            <li class="sidebar-item"><a href="servicios.html" class="sidebar-link"><span class="icono">💼</span><span class="texto">Servicios</span></a></li>
+            <li class="sidebar-item"><a href="horarios.html" class="sidebar-link activo"><span class="icono">📅</span><span class="texto">Horarios</span></a></li>
+            <li class="sidebar-item"><a href="eventualidades.html" class="sidebar-link"><span class="icono">⚠️</span><span class="texto">Eventualidades</span></a></li>
+            <li class="sidebar-item"><a href="disponibilidad.html" class="sidebar-link"><span class="icono">🔍</span><span class="texto">Disponibilidad</span></a></li>
+            <li class="sidebar-item"><a href="reservas.html" class="sidebar-link"><span class="icono">📋</span><span class="texto">Reservas</span></a></li>
+        </ul>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="contenido-principal">
+        <div id="contenedor-alertas"></div>
+        <div id="cargando"><div class="spinner"></div></div>
+
+        <div class="encabezado-seccion">
+            <div>
+                <h1>Gestión de Horarios Laborales (RF6)</h1>
+                <p>Define las jornadas de trabajo y descansos de los profesionales del centro.</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" id="btn-nuevo-horario" class="btn btn-secundario">
+                    ➕ Nuevo Horario
+                </button>
+                <button type="button" id="btn-horario-masivo" class="btn btn-primario">
+                    ⚡ Asignar Varios Días
+                </button>
+            </div>
+        </div>
+
+        <!-- Filtro por Profesional -->
+        <div class="card">
+            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                <label for="filtro-profesional" style="font-weight: 600; font-size: 0.95rem;">Filtrar por Profesional:</label>
+                <select id="filtro-profesional" class="form-control" style="max-width: 350px;">
+                    <option value="">-- Todos los profesionales --</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tabla -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Jornadas Registradas</h3>
+                <span id="contador-horarios" style="color: var(--color-texto-muted); font-size: 0.9rem;">0 jornadas</span>
+            </div>
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Profesional</th>
+                            <th>Día de la Semana</th>
+                            <th>Jornada (Inicio - Fin)</th>
+                            <th>Descanso Almuerzo</th>
+                            <th>Horario Almuerzo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-horarios">
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: #888;">Cargando horarios laborales...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Horario Individual -->
+    <div id="modal-horario" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Nuevo Horario Laboral</h3>
+                <button type="button" class="modal-close" id="btn-cerrar-modal">&times;</button>
+            </div>
+            <form id="form-horario">
+                <input type="hidden" id="horario-id">
+                <div class="modal-body">
+                    <div class="form-row">
+                        <div class="form-grupo">
+                            <label for="horario-profesional">Profesional: *</label>
+                            <select id="horario-profesional" class="form-control" required>
+                                <option value="">-- Selecciona un profesional --</option>
+                            </select>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="horario-dia">Día de la Semana: *</label>
+                            <select id="horario-dia" class="form-control" required>
+                                <option value="1">Lunes</option>
+                                <option value="2">Martes</option>
+                                <option value="3">Miércoles</option>
+                                <option value="4">Jueves</option>
+                                <option value="5">Viernes</option>
+                                <option value="6">Sábado</option>
+                                <option value="7">Domingo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-grupo">
+                            <label for="horario-inicio">Hora Inicio Jornada: *</label>
+                            <input type="time" id="horario-inicio" class="form-control" required value="08:00">
+                        </div>
+                        <div class="form-grupo">
+                            <label for="horario-fin">Hora Fin Jornada: *</label>
+                            <input type="time" id="horario-fin" class="form-control" required value="17:00">
+                        </div>
+                    </div>
+
+                    <div class="form-grupo" style="margin-top: 15px;">
+                        <label class="form-check">
+                            <input type="checkbox" id="horario-tiene-almuerzo" checked>
+                            <span>Incluye período de descanso / almuerzo</span>
+                        </label>
+                    </div>
+
+                    <div id="seccion-almuerzo" class="form-row">
+                        <div class="form-grupo">
+                            <label for="horario-inicio-almuerzo">Inicio Almuerzo: *</label>
+                            <input type="time" id="horario-inicio-almuerzo" class="form-control" value="12:00">
+                        </div>
+                        <div class="form-grupo">
+                            <label for="horario-fin-almuerzo">Fin Almuerzo: *</label>
+                            <input type="time" id="horario-fin-almuerzo" class="form-control" value="13:00">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="btn-cancelar-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primario" id="btn-guardar-horario">Guardar Horario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Registro Masivo de Días -->
+    <div id="modal-horario-masivo" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Asignación de Horarios para Varios Días</h3>
+                <button type="button" class="modal-close" id="btn-cerrar-modal-masivo">&times;</button>
+            </div>
+            <form id="form-horario-masivo">
+                <div class="modal-body">
+                    <div class="form-grupo">
+                        <label for="masivo-profesional">Profesional: *</label>
+                        <select id="masivo-profesional" class="form-control" required>
+                            <option value="">-- Selecciona un profesional --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label style="display: block; margin-bottom: 8px;">Días a Asignar: *</label>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px;">
+                            <label class="form-check"><input type="checkbox" name="dias-masivo" value="1" checked> <span>Lunes</span></label>
+                            <label class="form-check"><input type="checkbox" name="dias-masivo" value="2" checked> <span>Martes</span></label>
+                            <label class="form-check"><input type="checkbox" name="dias-masivo" value="3" checked> <span>Miércoles</span></label>
+                            <label class="form-check"><input type="checkbox" name="dias-masivo" value="4" checked> <span>Jueves</span></label>
+                            <label class="form-check"><input type="checkbox" name="dias-masivo" value="5" checked> <span>Viernes</span></label>
+                            <label class="form-check"><input type="checkbox" name="dias-masivo" value="6"> <span>Sábado</span></label>
+                            <label class="form-check"><input type="checkbox" name="dias-masivo" value="7"> <span>Domingo</span></label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-grupo">
+                            <label for="masivo-inicio">Hora Inicio: *</label>
+                            <input type="time" id="masivo-inicio" class="form-control" required value="08:00">
+                        </div>
+                        <div class="form-grupo">
+                            <label for="masivo-fin">Hora Fin: *</label>
+                            <input type="time" id="masivo-fin" class="form-control" required value="17:00">
+                        </div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label class="form-check">
+                            <input type="checkbox" id="masivo-tiene-almuerzo" checked>
+                            <span>Tiene descanso de almuerzo</span>
+                        </label>
+                    </div>
+
+                    <div id="seccion-masivo-almuerzo" class="form-row">
+                        <div class="form-grupo">
+                            <label for="masivo-inicio-almuerzo">Inicio Almuerzo:</label>
+                            <input type="time" id="masivo-inicio-almuerzo" class="form-control" value="12:00">
+                        </div>
+                        <div class="form-grupo">
+                            <label for="masivo-fin-almuerzo">Fin Almuerzo:</label>
+                            <input type="time" id="masivo-fin-almuerzo" class="form-control" value="13:00">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="btn-cancelar-modal-masivo">Cancelar</button>
+                    <button type="submit" class="btn btn-primario">⚡ Registrar Todos los Días</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/api/config.js"></script>
+    <script src="../js/api/sesion.js"></script>
+    <script src="../js/api/horarios.js"></script>
+    <script src="../js/api/profesionales.js"></script>
+    <script src="../js/modulos/ui.js"></script>
+    <script src="../js/modulos/nav.js"></script>
+    <script src="../js/modulos/horarios.js"></script>
+</body>
+</html>

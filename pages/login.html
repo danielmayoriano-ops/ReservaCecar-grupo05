@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - ReservaCECAR (Grupo05)</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="login-body">
+
+    <!-- Tarjeta de Login -->
+    <div class="login-card">
+        <div class="login-logo">🏢</div>
+        <h2>ReservaCECAR</h2>
+        <p class="subtitulo">Centro de Servicios <strong>Grupo05</strong></p>
+
+        <!-- Formulario de acceso -->
+        <form id="form-login" autocomplete="off">
+            <div class="form-grupo">
+                <label for="usuario">Usuario / Correo Electrónico:</label>
+                <input 
+                    type="email" 
+                    id="usuario" 
+                    class="form-control" 
+                    placeholder="Ingresa tu correo institucional" 
+                    value=""
+                    autocomplete="off"
+                    required
+                >
+            </div>
+
+            <div class="form-grupo">
+                <label for="clave">Contraseña:</label>
+                <input 
+                    type="password" 
+                    id="clave" 
+                    class="form-control" 
+                    placeholder="Ingresa tu contraseña" 
+                    value=""
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" id="btn-ingresar" class="btn btn-primario btn-block" style="margin-top: 15px;">
+                🔐 Iniciar Sesión
+            </button>
+        </form>
+
+        <!-- Mensaje de error / estado -->
+        <div id="error-login" style="margin-top: 15px; display: none;" class="alerta alerta-error"></div>
+
+        <div class="login-footer">
+            <p><a href="../index.html">← Volver a la página principal</a></p>
+            <p style="margin-top: 8px; font-size: 0.8rem; color: #888;">Empresa ID: 20 | Grupo05</p>
+        </div>
+    </div>
+
+    <!-- Spinner de carga -->
+    <div id="cargando">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Scripts de la API y lógica de Login -->
+    <script src="../js/api/config.js"></script>
+    <script src="../js/api/sesion.js"></script>
+    <script src="../js/login.js"></script>
+</body>
+</html>
